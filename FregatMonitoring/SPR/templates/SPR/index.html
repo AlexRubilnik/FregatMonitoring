@@ -1,0 +1,45 @@
+{% extends "SPR/base.html" %}
+
+{% block spr_landing %}
+<div class="spr-landing">
+  <div class="spr-landing-header">
+    <h1>Система планирования ППР</h1>
+    <p>
+      {{ user_staff.name }} {{ user_staff.surname }}
+      {% if user_staff.position %} — {{ user_staff.position.name }}{% endif %}
+    </p>
+  </div>
+
+  <div class="spr-navigation-grid">
+    <a class="spr-navigation-card" href="{% url 'SPR:cur_operations_page' %}">
+      <h2>Текущие операции</h2>
+      <p>Просмотр и выполнение работ, запланированных на выбранную неделю.</p>
+    </a>
+
+    <a class="spr-navigation-card" href="{% url 'SPR:full_operations_page' %}">
+      <h2>Полный график ППР</h2>
+      <p>Редактирование годового графика ремонта оборудования на 52 недели.</p>
+    </a>
+
+    <a class="spr-navigation-card" href="{% url 'SPR:week_report_page' %}">
+      <h2>Недельный отчёт</h2>
+      <p>Статистика выполнения работ, затраченное время и невыполненные операции.</p>
+    </a>
+
+    <a class="spr-navigation-card" href="{% url 'SPR:equipment_journal_page' %}">
+      <h2>Журнал обслуживания</h2>
+      <p>История выполненных работ с фильтрацией по участку и оборудованию.</p>
+    </a>
+
+    <a class="spr-navigation-card" href="{% url 'SPR:equipment_service_page' %}">
+      <h2>Планирование оборудования</h2>
+      <p>Управление участками, оборудованием, узлами и ремонтными операциями.</p>
+    </a>
+
+    <a class="spr-navigation-card" href="{% url 'admin:index' %}">
+      <h2>Справочники и администрация</h2>
+      <p>Управление службами, должностями и сотрудниками через административный интерфейс.</p>
+    </a>
+  </div>
+</div>
+{% endblock %}

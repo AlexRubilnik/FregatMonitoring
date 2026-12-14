@@ -21,7 +21,7 @@ class MyLoginView(LoginView):
     redirect_authenticated_user = True
     
     def get_success_url(self):
-        return reverse_lazy('FregatMonitoringApp:index') 
+        return reverse_lazy('SPR:index')
     
     def form_invalid(self, form):
         messages.error(self.request,'Неправильное имя пользователя или пароль!')
@@ -31,13 +31,11 @@ class MyLoginView(LoginView):
 @login_required
 def index(request):
     staff = getRepairStaff_by_user(request.user)
-
-    if staff.position.name.split(' ')[0] in ('Слесарь', 'Мастер', 'Инженер'):
-        return cur_operations_page(request)
-    elif staff.position.name.split('  ')[0] in('Зам. тех директора по АСУиИТ',):
-        return full_operations_page(request)
-    elif staff.position.name.split('  ')[0] in('Технический директор',):
-        return equipment_journal_page(request)
+    template = loader.get_template('SPR/index.html')
+    context = {
+        'user_staff': staff,
+    }
+    return HttpResponse(template.render(context, request))
 
 
 @login_required
