@@ -181,7 +181,6 @@ function RenderTrends(series_data){
 
     var series = chart.series.push(am5xy.LineSeries.new(root, {
       name: series_data[i][0][0],
-      visible: false,
       xAxis: xAxis,
       yAxis: yAxis,
       valueYField: "value",
@@ -194,10 +193,7 @@ function RenderTrends(series_data){
     }));
         
     series.data.setAll(series_data[i][1]);
-  
-    // Make stuff animate on load
-    // https://www.amcharts.com/docs/v5/concepts/animations/
-    series.appear();
+    series.hide(0);
   }
   
   // Add cursor
