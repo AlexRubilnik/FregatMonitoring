@@ -181,6 +181,7 @@ function RenderTrends(series_data){
 
     var series = chart.series.push(am5xy.LineSeries.new(root, {
       name: series_data[i][0][0],
+      visible: false,
       xAxis: xAxis,
       yAxis: yAxis,
       valueYField: "value",
