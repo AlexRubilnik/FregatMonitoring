@@ -147,7 +147,6 @@ class ServiceRequestService(models.Model):
 
     class Meta:
         db_table = 'Service_request_services'
-        unique_together = (('service_request', 'service'),)
 
 
 class ServiceRequestPhoto(models.Model):

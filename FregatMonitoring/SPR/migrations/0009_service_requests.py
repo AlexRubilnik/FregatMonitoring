@@ -48,7 +48,6 @@ class Migration(migrations.Migration):
             ],
             options={
                 'db_table': 'Service_request_services',
-                'unique_together': {('service_request', 'service')},
             },
         ),
         migrations.AddField(
