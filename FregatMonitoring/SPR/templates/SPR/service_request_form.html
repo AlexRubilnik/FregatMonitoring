@@ -1,0 +1,38 @@
+{% extends "SPR/base.html" %}
+
+{% block cur_operations_page %}
+<main class="service-request-page">
+  <div class="service-request-header">
+    <h1>Заявка на обслуживание оборудования</h1>
+    <p>Заполните описание проблемы и выберите службы, которым нужно направить заявку.</p>
+  </div>
+
+  {% if submitted %}
+    <div class="service-request-success" role="status">
+      Заявка сохранена.
+    </div>
+  {% endif %}
+
+  <form class="service-request-form" method="post" enctype="multipart/form-data"
+        data-options-url="{% url 'SPR:service_request_options' 'kind' 0 %}">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="service-request-errors">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    {% for field in form %}
+      <div class="service-request-field">
+        {{ field.label_tag }}
+        {% if field.field.required %}<span class="service-request-required">*</span>{% endif %}
+        {{ field }}
+        {% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<div class="service-request-errors">{{ error }}</div>{% endfor %}
+      </div>
+    {% endfor %}
+
+    <button class="btn service-request-submit" type="submit">Отправить заявку</button>
+  </form>
+</main>
+{% load static %}
+<script src="{% static 'SPR/scripts/service_request_form.js' %}"></script>
+{% endblock %}

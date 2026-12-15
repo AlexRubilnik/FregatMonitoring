@@ -6,10 +6,14 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
 from django.urls import reverse, reverse_lazy
 from django.contrib import messages
+from django.db import transaction
 from django.db.models import Q
+from django.http import Http404
+from django.shortcuts import redirect
 
 from django.http import HttpResponse, JsonResponse
-from .models import Locations, Equipment, Nodes, Sections, Works, Staff_positions, Repair_staff, Repair_schedule, Repair_schedule_fact, Scheduled_operations
+from .forms import ServiceRequestForm
+from .models import Locations, Equipment, Nodes, Sections, Works, Staff_positions, Repair_staff, Repair_schedule, Repair_schedule_fact, Scheduled_operations, ServiceRequestPhoto
 
 
 def getRepairStaff_by_user(user):
@@ -30,12 +34,54 @@ class MyLoginView(LoginView):
 
 @login_required
 def index(request):
-    staff = getRepairStaff_by_user(request.user)
+    staff = Repair_staff.objects.filter(username=request.user.get_username()).first()
     template = loader.get_template('SPR/index.html')
     context = {
         'user_staff': staff,
     }
     return HttpResponse(template.render(context, request))
+
+
+@login_required
+def service_request(request):
+    form = ServiceRequestForm(
+        request.POST if request.method == 'POST' else None,
+        request.FILES if request.method == 'POST' else None,
+        user=request.user,
+    )
+    if request.method == 'POST' and form.is_valid():
+        with transaction.atomic(using='SPR'):
+            service_request = form.save(commit=False)
+            service_request.author = request.user.get_username()
+            service_request.save(using='SPR')
+            service_request.services.set(form.cleaned_data['services'])
+            for photo in form.cleaned_data['photos']:
+                ServiceRequestPhoto.objects.using('SPR').create(
+                    service_request=service_request,
+                    image=photo,
+                )
+        return redirect(f"{reverse('SPR:service_request')}?sent=1")
+
+    template = loader.get_template('SPR/service_request_form.html')
+    context = {
+        'form': form,
+        'submitted': request.GET.get('sent') == '1',
+    }
+    return HttpResponse(template.render(context, request))
+
+
+@login_required
+def service_request_options(request, kind, parent_id):
+    if kind == 'equipment':
+        options = Equipment.objects.using('SPR').filter(location_id=parent_id)
+    elif kind == 'section':
+        options = Sections.objects.using('SPR').filter(equipment_id=parent_id)
+    elif kind == 'node':
+        options = Nodes.objects.using('SPR').filter(section_id=parent_id)
+    else:
+        raise Http404
+
+    return JsonResponse(list(options.order_by('name').values('id', 'name')), safe=False)
 
 
 @login_required

@@ -120,3 +120,42 @@ class Scheduled_operations(models.Model):
 
    class Meta:
         db_table = 'Scheduled_operations'
+
+
+class ServiceRequest(models.Model):
+    author = models.CharField(max_length=150)
+    location = models.ForeignKey(Locations, null=True, blank=True, on_delete=models.SET_NULL)
+    equipment = models.ForeignKey(Equipment, null=True, blank=True, on_delete=models.SET_NULL)
+    section = models.ForeignKey(Sections, null=True, blank=True, on_delete=models.SET_NULL)
+    node = models.ForeignKey(Nodes, null=True, blank=True, on_delete=models.SET_NULL)
+    problem_description = models.TextField()
+    process_stopped = models.BooleanField()
+    services = models.ManyToManyField(Services, through='ServiceRequestService', related_name='service_requests')
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'Service_requests'
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'Заявка №{self.pk}'
+
+
+class ServiceRequestService(models.Model):
+    service_request = models.ForeignKey(ServiceRequest, on_delete=models.CASCADE)
+    service = models.ForeignKey(Services, on_delete=models.CASCADE)
+
+    class Meta:
+        db_table = 'Service_request_services'
+        constraints = [
+            models.UniqueConstraint(fields=['service_request', 'service'], name='unique_service_per_request'),
+        ]
+
+
+class ServiceRequestPhoto(models.Model):
+    service_request = models.ForeignKey(ServiceRequest, related_name='photos', on_delete=models.CASCADE)
+    image = models.FileField(upload_to='service_requests/%Y/%m/%d/')
+    uploaded_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        db_table = 'Service_request_photos'

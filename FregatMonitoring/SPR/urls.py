@@ -9,6 +9,8 @@ urlpatterns = [
     path('login/', MyLoginView.as_view(), name='login'),
     path('logout/', LogoutView.as_view(next_page='SPR:login'), name='logout'),
     path("", views.index, name="index"),
+    path("service_request/", views.service_request, name="service_request"),
+    path("service_request_options/<str:kind>/<int:parent_id>/", views.service_request_options, name="service_request_options"),
     path("full_operations_page/", views.full_operations_page, name="full_operations_page"),
     path("full_operations_list_update/<mode>/", views.full_operations_list_update, name="full_operations_list_update"),
     path("cur_operations_page/", views.cur_operations_page, name="cur_operations_page"),
