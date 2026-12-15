@@ -147,9 +147,7 @@ class ServiceRequestService(models.Model):
 
     class Meta:
         db_table = 'Service_request_services'
-        constraints = [
-            models.UniqueConstraint(fields=['service_request', 'service'], name='unique_service_per_request'),
-        ]
+        unique_together = (('service_request', 'service'),)
 
 
 class ServiceRequestPhoto(models.Model):

@@ -48,15 +48,12 @@ class Migration(migrations.Migration):
             ],
             options={
                 'db_table': 'Service_request_services',
+                'unique_together': {('service_request', 'service')},
             },
         ),
         migrations.AddField(
             model_name='servicerequest',
             name='services',
             field=models.ManyToManyField(related_name='service_requests', through='SPR.ServiceRequestService', to='SPR.services'),
-        ),
-        migrations.AddConstraint(
-            model_name='servicerequestservice',
-            constraint=models.UniqueConstraint(fields=('service_request', 'service'), name='unique_service_per_request'),
         ),
     ]
