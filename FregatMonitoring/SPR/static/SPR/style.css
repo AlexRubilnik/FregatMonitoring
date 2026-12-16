@@ -585,30 +585,43 @@ select[multiple].service-request-input{
     height: auto;
 }
 
-.service-request-checkboxes{
+.service-request-checkbox-list > div,
+.service-request-checkbox-list > ul{
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
     gap: 8px 14px;
+    margin: 0;
+    padding: 0;
 }
 
-.service-request-checkboxes > div,
-.service-request-checkboxes > li{
+.service-request-checkbox-list > ul{
+    list-style: none;
+}
+
+.service-request-checkbox-list > div > div,
+.service-request-checkbox-list > ul > li{
     min-width: 0;
 }
 
-.service-request-checkboxes label{
+.service-request-checkbox-list label{
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 8px;
     margin: 0;
     font-weight: normal;
     line-height: 1.4;
     overflow-wrap: anywhere;
+    cursor: pointer;
 }
 
-.service-request-checkboxes input[type="checkbox"]{
+.service-request-checkbox-list input[type="checkbox"]{
+    appearance: auto;
     flex: 0 0 auto;
-    margin: 2px 0 0;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #696969;
+    cursor: pointer;
 }
 
 .service-request-field small{

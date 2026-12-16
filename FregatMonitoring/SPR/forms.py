@@ -73,7 +73,7 @@ class ServiceRequestForm(forms.ModelForm):
         label='Службы, которым адресована заявка',
         required=False,
         queryset=Services.objects.using('SPR').exclude(name__iexact='Дирекция').order_by('name'),
-        widget=forms.CheckboxSelectMultiple(attrs={'class': 'service-request-checkboxes'}),
+        widget=forms.CheckboxSelectMultiple(attrs={'class': 'service-request-checkbox'}),
     )
     process_stopped = forms.TypedChoiceField(
         label='Остановка техпроцесса',

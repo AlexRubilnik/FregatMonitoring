@@ -21,6 +21,10 @@ def getRepairStaff_by_user(user):
     return staff
 
 
+def format_author_name(*parts):
+    return ' '.join(' '.join(part.split()) for part in parts if part and part.strip())
+
+
 class MyLoginView(LoginView):
     redirect_authenticated_user = True
     
@@ -49,8 +53,12 @@ def service_request(request):
     ).first()
     author_display = ''
     if staff is not None:
-        author_display = ' '.join(part for part in (staff.name, staff.surname) if part).strip()
-    author_display = author_display or request.user.get_full_name() or request.user.get_username()
+        author_display = format_author_name(staff.name, staff.surname)
+    author_display = (
+        author_display
+        or format_author_name(request.user.get_full_name())
+        or request.user.get_username()
+    )
 
     form = ServiceRequestForm(
         request.POST if request.method == 'POST' else None,

@@ -5,6 +5,7 @@ from django.forms import CheckboxSelectMultiple
 from django.utils.datastructures import MultiValueDict
 
 from .forms import ServiceRequestForm
+from .views import format_author_name
 
 
 class ServiceRequestFormTests(TestCase):
@@ -30,6 +31,9 @@ class ServiceRequestFormTests(TestCase):
         self.assertIsInstance(form.fields['services'].widget, CheckboxSelectMultiple)
         self.assertTrue(excluded_services.negated)
         self.assertEqual(excluded_services.children[0].rhs, 'Дирекция')
+
+    def test_author_name_normalizes_whitespace(self):
+        self.assertEqual(format_author_name(' Имя  ', '  Фамилия '), 'Имя Фамилия')
 
     def test_accepts_multiple_photo_uploads(self):
         png_signature = b'\x89PNG\r\n\x1a\n'
