@@ -72,9 +72,8 @@ class ServiceRequestForm(forms.ModelForm):
     services = NamedModelMultipleChoiceField(
         label='Службы, которым адресована заявка',
         required=False,
-        queryset=Services.objects.using('SPR').all().order_by('name'),
-        widget=forms.SelectMultiple(attrs={'class': 'service-request-input', 'size': 5}),
-        help_text='Можно выбрать несколько служб, удерживая Ctrl (Windows) или Command (Mac).',
+        queryset=Services.objects.using('SPR').exclude(name__iexact='Дирекция').order_by('name'),
+        widget=forms.CheckboxSelectMultiple(attrs={'class': 'service-request-checkboxes'}),
     )
     process_stopped = forms.TypedChoiceField(
         label='Остановка техпроцесса',
@@ -114,10 +113,12 @@ class ServiceRequestForm(forms.ModelForm):
             'problem_description': 'Описание проблемы',
         }
 
-    def __init__(self, *args, user=None, **kwargs):
+    def __init__(self, *args, user=None, author_display=None, **kwargs):
         super().__init__(*args, **kwargs)
-        if user is not None:
-            self.fields['author'].initial = user.get_username()
+        if author_display:
+            self.fields['author'].initial = author_display
+        elif user is not None:
+            self.fields['author'].initial = user.get_full_name() or user.get_username()
 
         location_id = self.data.get('location') if self.is_bound else None
         equipment_id = self.data.get('equipment') if self.is_bound else None

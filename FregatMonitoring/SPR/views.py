@@ -44,15 +44,24 @@ def index(request):
 
 @login_required
 def service_request(request):
+    staff = Repair_staff.objects.using('SPR').filter(
+        username=request.user.get_username()
+    ).first()
+    author_display = ''
+    if staff is not None:
+        author_display = ' '.join(part for part in (staff.name, staff.surname) if part).strip()
+    author_display = author_display or request.user.get_full_name() or request.user.get_username()
+
     form = ServiceRequestForm(
         request.POST if request.method == 'POST' else None,
         request.FILES if request.method == 'POST' else None,
         user=request.user,
+        author_display=author_display,
     )
     if request.method == 'POST' and form.is_valid():
         with transaction.atomic(using='SPR'):
             service_request = form.save(commit=False)
-            service_request.author = request.user.get_username()
+            service_request.author = author_display
             service_request.save(using='SPR')
             service_request.services.set(form.cleaned_data['services'])
             for photo in form.cleaned_data['photos']:

@@ -498,13 +498,34 @@
 .service-request-page{
     width: 100%;
     max-width: 1000px;
-    max-height: calc(100vh - 100px);
     box-sizing: border-box;
-    overflow-y: auto;
-    margin: 95px auto 20px;
-    padding: 18px 28px 32px;
+    min-height: 100%;
+    margin: 0 auto;
+    padding: 18px 28px max(32px, env(safe-area-inset-bottom));
     color: #222;
     font-family: "Lato","Helvetica Neue","Helvetica","Arial","sans-serif";
+    text-align: left;
+}
+
+.service-request-body .main_container{
+    position: fixed;
+    top: 80px;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.service-request-body .current_scr_container{
+    display: block;
+    width: 100%;
+    min-height: 100%;
+    box-sizing: border-box;
+    margin: 0;
+    overflow: visible;
     text-align: left;
 }
 
@@ -564,6 +585,32 @@ select[multiple].service-request-input{
     height: auto;
 }
 
+.service-request-checkboxes{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 8px 14px;
+}
+
+.service-request-checkboxes > div,
+.service-request-checkboxes > li{
+    min-width: 0;
+}
+
+.service-request-checkboxes label{
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0;
+    font-weight: normal;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.service-request-checkboxes input[type="checkbox"]{
+    flex: 0 0 auto;
+    margin: 2px 0 0;
+}
+
 .service-request-field small{
     display: block;
     margin-top: 5px;
@@ -602,9 +649,16 @@ select[multiple].service-request-input{
         padding: 10px 15px 30px;
     }
 
+    .service-request-body .main_container{
+        top: 70px;
+    }
+
     .service-request-page{
-        margin-top: 85px;
-        padding: 12px 15px 24px;
+        padding: 12px 15px max(24px, env(safe-area-inset-bottom));
+    }
+
+    .service-request-header h1{
+        font-size: 20px;
     }
 }
 
